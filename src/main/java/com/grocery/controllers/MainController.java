@@ -39,20 +39,7 @@ public class MainController {
         currentUser = user;
     }
 
-    // Navigation Sidebar
-    @FXML private Button btnMenuDashboard;
-    @FXML private Button btnMenuProducts;
-    @FXML private Button btnMenuStock;
-    @FXML private Button btnMenuSuppliers;
-    @FXML private Button btnMenuReports;
     @FXML private Label lblUserRole;
-
-    // View Panes
-    @FXML private VBox paneDashboard;
-    @FXML private VBox paneProducts;
-    @FXML private VBox paneStock;
-    @FXML private VBox paneSuppliers;
-    @FXML private VBox paneReports;
 
     // --- 1. Dashboard Controls ---
     @FXML private Label lblTotalProducts;
@@ -126,7 +113,7 @@ public class MainController {
     @FXML
     public void initialize() {
         // Set user role label
-        if (currentUser != null) {
+        if (currentUser != null && lblUserRole != null) {
             lblUserRole.setText(currentUser.getUsername().toUpperCase() + " (" + 
                                (currentUser.getRole().equals("ADMIN") ? "Админ" : "Ажилтан") + ")");
         }
@@ -136,9 +123,6 @@ public class MainController {
 
         // Load all data
         refreshAllData();
-
-        // Initial view
-        showDashboard(null);
     }
 
     private void setupTableColumns() {
@@ -236,65 +220,7 @@ public class MainController {
     }
 
     // --- Navigation Handlers ---
-    private void resetSidebarActiveButtons(Button activeButton) {
-        btnMenuDashboard.getStyleClass().remove("sidebar-btn-active");
-        btnMenuProducts.getStyleClass().remove("sidebar-btn-active");
-        btnMenuStock.getStyleClass().remove("sidebar-btn-active");
-        btnMenuSuppliers.getStyleClass().remove("sidebar-btn-active");
-        btnMenuReports.getStyleClass().remove("sidebar-btn-active");
-
-        if (activeButton != null) {
-            activeButton.getStyleClass().add("sidebar-btn-active");
-        }
-    }
-
-    private void hideAllPanes() {
-        paneDashboard.setVisible(false);
-        paneProducts.setVisible(false);
-        paneStock.setVisible(false);
-        paneSuppliers.setVisible(false);
-        paneReports.setVisible(false);
-    }
-
-    @FXML
-    void showDashboard(ActionEvent event) {
-        hideAllPanes();
-        paneDashboard.setVisible(true);
-        resetSidebarActiveButtons(btnMenuDashboard);
-        updateDashboardMetrics();
-    }
-
-    @FXML
-    void showProducts(ActionEvent event) {
-        hideAllPanes();
-        paneProducts.setVisible(true);
-        resetSidebarActiveButtons(btnMenuProducts);
-        refreshAllData();
-    }
-
-    @FXML
-    void showStock(ActionEvent event) {
-        hideAllPanes();
-        paneStock.setVisible(true);
-        resetSidebarActiveButtons(btnMenuStock);
-        refreshAllData();
-    }
-
-    @FXML
-    void showSuppliers(ActionEvent event) {
-        hideAllPanes();
-        paneSuppliers.setVisible(true);
-        resetSidebarActiveButtons(btnMenuSuppliers);
-        refreshAllData();
-    }
-
-    @FXML
-    void showReports(ActionEvent event) {
-        hideAllPanes();
-        paneReports.setVisible(true);
-        resetSidebarActiveButtons(btnMenuReports);
-        loadGeneralReport(null);
-    }
+    // (Удирдах самбар TabPane ашигладаг тул дотоод шилжилтийг автоматаар удирдана)
 
     @FXML
     void handleLogout(ActionEvent event) {
