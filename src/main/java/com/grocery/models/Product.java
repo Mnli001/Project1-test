@@ -6,6 +6,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Барааны мэдээллийг хадгалах Модель класс.
+ * Өгөгдлийн сангийн 'product' хүснэгтийн CRUD үйлдлүүдийг хариуцна.
+ */
 public class Product {
     private int id;
     private String name;
@@ -14,10 +18,12 @@ public class Product {
     private int quantity;
     private LocalDate expirationDate;
     private Integer supplierId;
-    private String supplierName; // Joined display name
+    private String supplierName; // Өгөгдлийн сангаас JOIN хийж уншиж ирэх нийлүүлэгчийн нэр
 
+    // Хоосон конструктор
     public Product() {}
 
+    // Конструктор
     public Product(int id, String name, String category, double price, int quantity, LocalDate expirationDate, Integer supplierId, String supplierName) {
         this.id = id;
         this.name = name;
@@ -54,12 +60,19 @@ public class Product {
     public String getSupplierName() { return supplierName; }
     public void setSupplierName(String supplierName) { this.supplierName = supplierName; }
 
+    /**
+     * JavaFX ComboBox дээр барааны нэрийг зөв харуулах зориулалттай toString() функцийг override хийсэн.
+     */
     @Override
     public String toString() {
         return name;
     }
 
-    // DB Operations
+    // --- ӨГӨГДЛИЙН САНГИЙН ҮЙЛДЛҮҮД (CRUD) ---
+
+    /**
+     * Бараануудыг нийлүүлэгчийн нэртэй нь хамт (LEFT JOIN) уншиж жагсаалт байдлаар буцаана.
+     */
     public static List<Product> getAll() throws SQLException {
         List<Product> list = new ArrayList<>();
         String sql = "SELECT p.*, s.name AS supplier_name FROM product p " +
@@ -88,6 +101,9 @@ public class Product {
         return list;
     }
 
+    /**
+     * Шинэ бараа өгөгдлийн санд нэмэх функц.
+     */
     public static boolean insert(String name, String category, double price, int quantity, LocalDate expirationDate, Integer supplierId) throws SQLException {
         String sql = "INSERT INTO product (name, category, price, quantity, expiration_date, supplier_id) VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
@@ -110,6 +126,9 @@ public class Product {
         }
     }
 
+    /**
+     * Сонгосон барааны мэдээллийг шинэчлэн засах функц.
+     */
     public static boolean update(int id, String name, String category, double price, int quantity, LocalDate expirationDate, Integer supplierId) throws SQLException {
         String sql = "UPDATE product SET name = ?, category = ?, price = ?, quantity = ?, expiration_date = ?, supplier_id = ? WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -133,6 +152,9 @@ public class Product {
         }
     }
 
+    /**
+     * Сонгосон барааг ID-аар нь устгах функц.
+     */
     public static boolean delete(int id) throws SQLException {
         String sql = "DELETE FROM product WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
