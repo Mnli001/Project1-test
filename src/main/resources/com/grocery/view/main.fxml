@@ -105,7 +105,7 @@
                         <Label text="Нийлүүлэгч :" />
                         <ComboBox fx:id="cmbProdSupplier" maxWidth="Infinity" />
                         
-                        <HBox spacing="10.0" alignment="CENTER" padding="10 0 0 0">
+                        <HBox spacing="10.0" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                            <children>
                               <Button text="Нэмэх" onAction="#handleAddProduct" />
                               <Button text="Засах" onAction="#handleEditProduct" />
@@ -172,7 +172,7 @@
                         <Label text="Хаяг :" />
                         <TextArea fx:id="txtSupAddress" prefHeight="100.0" wrapText="true" />
                         
-                        <HBox spacing="10.0" alignment="CENTER" padding="10 0 0 0">
+                        <HBox spacing="10.0" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                            <children>
                               <Button text="Нэмэх" onAction="#handleAddSupplier" />
                               <Button text="Засах" onAction="#handleEditSupplier" />
@@ -218,7 +218,7 @@
                         <Label text="Тоо хэмжээ * :" />
                         <TextField fx:id="txtStockQty" />
                         
-                        <HBox spacing="10.0" alignment="CENTER" padding="10 0 0 0">
+                        <HBox spacing="10.0" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
                            <children>
                               <Button text="Орлого авах" onAction="#handleStockIn" />
                               <Button text="Зарлага гаргах" onAction="#handleStockOut" />
