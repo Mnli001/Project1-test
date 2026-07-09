@@ -4,45 +4,20 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<BorderPane prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.grocery.controllers.MainController">
-   
-   <!-- Left Sidebar -->
-   <left>
-      <VBox spacing="10.0" prefWidth="200.0" style="-fx-background-color: #eeeeee; -fx-padding: 10;">
-         <children>
-            <VBox alignment="CENTER" spacing="5.0" prefHeight="80.0">
-               <children>
-                  <Label text="ХҮНСНИЙ ДЭЛГҮҮР" style="-fx-font-weight: bold; -fx-font-size: 14;" />
-                  <Label fx:id="lblUserRole" text="Хэрэглэгч" />
-               </children>
-            </VBox>
-            <Separator />
-            <Button fx:id="btnMenuDashboard" text="Хянах самбар" onAction="#showDashboard" maxWidth="Infinity" />
-            <Button fx:id="btnMenuProducts" text="Барааны бүртгэл" onAction="#showProducts" maxWidth="Infinity" />
-            <Button fx:id="btnMenuStock" text="Орлого / Зарлага" onAction="#showStock" maxWidth="Infinity" />
-            <Button fx:id="btnMenuSuppliers" text="Нийлүүлэгчид" onAction="#showSuppliers" maxWidth="Infinity" />
-            <Button fx:id="btnMenuReports" text="Тайлан" onAction="#showReports" maxWidth="Infinity" />
-            <Region VBox.vgrow="ALWAYS" />
-            <Separator />
-            <Button text="Системээс гарах" onAction="#handleLogout" maxWidth="Infinity" />
-         </children>
-      </VBox>
-   </left>
-
-   <!-- Main View Container -->
-   <center>
-      <StackPane fx:id="contentArea">
-         <children>
-            
-            <!-- 1. DASHBOARD PANE -->
-            <VBox fx:id="paneDashboard" spacing="15.0">
+<TabPane prefHeight="700.0" prefWidth="1024.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.grocery.controllers.MainController">
+   <tabs>
+      
+      <!-- Tab 1: Хянах самбар -->
+      <Tab text="Хянах самбар">
+         <content>
+            <VBox spacing="15.0">
                <padding>
                   <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
                </padding>
                <children>
-                  <Label text="Хянах самбар" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                  <Label text="Үндсэн хянах самбар" style="-fx-font-size: 18; -fx-font-weight: bold;" />
                   
-                  <!-- Metrics Row -->
+                  <!-- Metrics -->
                   <HBox spacing="15.0">
                      <children>
                         <VBox HBox.hgrow="ALWAYS" style="-fx-border-color: #cccccc; -fx-padding: 10; -fx-background-color: #f9f9f9;">
@@ -72,7 +47,7 @@
                      </children>
                   </HBox>
                   
-                  <!-- Warning tables section -->
+                  <!-- Warning Table -->
                   <VBox spacing="5.0" VBox.vgrow="ALWAYS">
                      <children>
                         <Label text="Хугацаа нь дуусаж буй / дууссан бараанууд:" style="-fx-font-weight: bold;" />
@@ -86,191 +61,205 @@
                         </TableView>
                      </children>
                   </VBox>
+                  
+                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                     <children>
+                        <Label fx:id="lblUserRole" text="Нэвтэрсэн хэрэглэгч" style="-fx-font-style: italic;" />
+                        <Button text="Системээс гарах" onAction="#handleLogout" />
+                     </children>
+                  </HBox>
                </children>
             </VBox>
-            
-            <!-- 2. PRODUCTS PANE -->
-            <VBox fx:id="paneProducts" spacing="15.0" visible="false">
+         </content>
+      </Tab>
+      
+      <!-- Tab 2: Барааны бүртгэл (Exact style from example image) -->
+      <Tab text="Барааны бүртгэл">
+         <content>
+            <HBox spacing="15.0">
                <padding>
                   <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
                </padding>
                <children>
-                  <Label text="Барааны бүртгэл" style="-fx-font-size: 18; -fx-font-weight: bold;" />
                   
-                  <!-- Filter and Search Row -->
-                  <HBox spacing="10.0" alignment="CENTER_LEFT">
+                  <!-- Left Form (Input elements) -->
+                  <VBox spacing="10.0" prefWidth="300.0" style="-fx-border-color: #cccccc; -fx-padding: 15; -fx-background-color: #f9f9f9; -fx-border-width: 0 1 0 0;">
                      <children>
-                        <TextField fx:id="txtSearchProduct" promptText="Нэрээр хайх..." prefWidth="200.0" onKeyReleased="#filterProducts" />
-                        <ComboBox fx:id="cmbFilterCategory" promptText="Ангиллаар шүүх" prefWidth="150.0" onAction="#filterProducts" />
-                        <Button text="Шүүлтүүр цэвэрлэх" onAction="#clearProductFilters" />
+                        <Label text="Барааны бүртгэл" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                        
+                        <Label text="Барааны нэр :" />
+                        <TextField fx:id="txtProdName" />
+                        
+                        <Label text="Ангилал :" />
+                        <ComboBox fx:id="cmbProdCategory" editable="true" maxWidth="Infinity" />
+                        
+                        <Label text="Нэгж үнэ :" />
+                        <TextField fx:id="txtProdPrice" />
+                        
+                        <Label text="Тоо ширхэг :" />
+                        <TextField fx:id="txtProdQty" />
+                        
+                        <Label text="Дуусах огноо :" />
+                        <DatePicker fx:id="dpProdExp" maxWidth="Infinity" />
+                        
+                        <Label text="Нийлүүлэгч :" />
+                        <ComboBox fx:id="cmbProdSupplier" maxWidth="Infinity" />
+                        
+                        <HBox spacing="10.0" alignment="CENTER" padding="10 0 0 0">
+                           <children>
+                              <Button text="Нэмэх" onAction="#handleAddProduct" />
+                              <Button text="Засах" onAction="#handleEditProduct" />
+                              <Button text="Устгах" onAction="#handleDeleteProduct" />
+                           </children>
+                        </HBox>
+                        <Button text="Талбарыг цэвэрлэх" onAction="#clearProductFields" maxWidth="Infinity" />
                      </children>
-                  </HBox>
+                  </VBox>
                   
-                  <!-- Main table + editor layout -->
-                  <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                  <!-- Right Table & Search -->
+                  <VBox spacing="10.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <!-- Left Table -->
-                        <TableView fx:id="tblProducts" HBox.hgrow="ALWAYS" onMouseClicked="#selectProductFromTable">
+                        <!-- Search Row -->
+                        <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                           <children>
+                              <Label text="Хайгч :" />
+                              <TextField fx:id="txtSearchProduct" onKeyReleased="#filterProducts" prefWidth="250.0" promptText="Нэрээр хайх..." />
+                              <ComboBox fx:id="cmbFilterCategory" onAction="#filterProducts" promptText="Ангиллаар шүүх" />
+                              <Button text="Цэвэрлэх" onAction="#clearProductFilters" />
+                           </children>
+                        </HBox>
+                        
+                        <!-- TableView -->
+                        <TableView fx:id="tblProducts" VBox.vgrow="ALWAYS" onMouseClicked="#selectProductFromTable">
                            <columns>
-                              <TableColumn fx:id="colProdId" text="ID" prefWidth="50.0" />
+                              <TableColumn fx:id="colProdId" text="№" prefWidth="50.0" />
                               <TableColumn fx:id="colProdName" text="Барааны нэр" prefWidth="180.0" />
-                              <TableColumn fx:id="colProdCategory" text="Ангилал" prefWidth="100.0" />
-                              <TableColumn fx:id="colProdPrice" text="Нэгж үнэ" prefWidth="90.0" />
-                              <TableColumn fx:id="colProdQty" text="Тоо хэмжээ" prefWidth="90.0" />
-                              <TableColumn fx:id="colProdExp" text="Дуусах огноо" prefWidth="110.0" />
-                              <TableColumn fx:id="colProdSupplier" text="Нийлүүлэгч" prefWidth="120.0" />
+                              <TableColumn fx:id="colProdCategory" text="Ангилал" prefWidth="110.0" />
+                              <TableColumn fx:id="colProdPrice" text="Нэгж үнэ" prefWidth="100.0" />
+                              <TableColumn fx:id="colProdQty" text="Тоо ширхэг" prefWidth="100.0" />
+                              <TableColumn fx:id="colProdExp" text="Дуусах огноо" prefWidth="120.0" />
+                              <TableColumn fx:id="colProdSupplier" text="Нийлүүлэгч" prefWidth="140.0" />
                            </columns>
                         </TableView>
-                        
-                        <!-- Right Form Details -->
-                        <VBox spacing="10.0" prefWidth="280.0" style="-fx-border-color: #cccccc; -fx-padding: 10; -fx-background-color: #f9f9f9;">
-                           <children>
-                              <Label text="Барааны мэдээлэл" style="-fx-font-weight: bold;" />
-                              <Separator />
-                              
-                              <Label text="Барааны нэр *" />
-                              <TextField fx:id="txtProdName" />
-                              
-                              <Label text="Ангилал" />
-                              <ComboBox fx:id="cmbProdCategory" editable="true" maxWidth="Infinity" />
-                              
-                              <Label text="Үнэ *" />
-                              <TextField fx:id="txtProdPrice" />
-                              
-                              <Label text="Тоо хэмжээ *" />
-                              <TextField fx:id="txtProdQty" />
-                              
-                              <Label text="Дуусах огноо" />
-                              <DatePicker fx:id="dpProdExp" maxWidth="Infinity" />
-                              
-                              <Label text="Нийлүүлэгч" />
-                              <ComboBox fx:id="cmbProdSupplier" maxWidth="Infinity" />
-                              
-                              <HBox spacing="10.0" alignment="CENTER">
-                                 <children>
-                                    <Button text="Нэмэх" onAction="#handleAddProduct" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                                    <Button text="Засах" onAction="#handleEditProduct" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                                 </children>
-                              </HBox>
-                              <Button text="Устгах" onAction="#handleDeleteProduct" maxWidth="Infinity" style="-fx-background-color: #ffcccc;" />
-                              <Button text="Цэвэрлэх" onAction="#clearProductFields" maxWidth="Infinity" />
-                           </children>
-                        </VBox>
                      </children>
-                  </HBox>
+                  </VBox>
+                  
                </children>
-            </VBox>
-            
-            <!-- 3. STOCK (IN/OUT) PANE -->
-            <VBox fx:id="paneStock" spacing="15.0" visible="false">
+            </HBox>
+         </content>
+      </Tab>
+      
+      <!-- Tab 3: Нийлүүлэгчийн бүртгэл -->
+      <Tab text="Нийлүүлэгчийн бүртгэл">
+         <content>
+            <HBox spacing="15.0">
                <padding>
                   <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
                </padding>
                <children>
-                  <Label text="Агуулахын Орлого / Зарлагын бүртгэл" style="-fx-font-size: 18; -fx-font-weight: bold;" />
                   
-                  <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                  <!-- Left Form -->
+                  <VBox spacing="10.0" prefWidth="300.0" style="-fx-border-color: #cccccc; -fx-padding: 15; -fx-background-color: #f9f9f9; -fx-border-width: 0 1 0 0;">
                      <children>
-                        <!-- Left In/Out Form -->
-                        <VBox spacing="10.0" prefWidth="280.0" style="-fx-border-color: #cccccc; -fx-padding: 10; -fx-background-color: #f9f9f9;">
-                           <children>
-                              <Label text="Орлого / Зарлага нэмэх" style="-fx-font-weight: bold;" />
-                              <Separator />
-                              
-                              <Label text="Бараа сонгох *" />
-                              <ComboBox fx:id="cmbStockProduct" maxWidth="Infinity" promptText="Бараа сонгоно уу" />
-                              
-                              <Label text="Тоо хэмжээ *" />
-                              <TextField fx:id="txtStockQty" />
-                              
-                              <HBox spacing="10.0">
-                                 <children>
-                                    <Button text="Орлого авах" onAction="#handleStockIn" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                                    <Button text="Зарлага гаргах" onAction="#handleStockOut" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                                 </children>
-                              </HBox>
-                           </children>
-                        </VBox>
+                        <Label text="Нийлүүлэгчийн бүртгэл" style="-fx-font-size: 18; -fx-font-weight: bold;" />
                         
-                        <!-- Right History Table -->
-                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                        <Label text="Нийлүүлэгчийн нэр :" />
+                        <TextField fx:id="txtSupName" />
+                        
+                        <Label text="Утасны дугаар :" />
+                        <TextField fx:id="txtSupPhone" />
+                        
+                        <Label text="Хаяг :" />
+                        <TextArea fx:id="txtSupAddress" prefHeight="100.0" wrapText="true" />
+                        
+                        <HBox spacing="10.0" alignment="CENTER" padding="10 0 0 0">
                            <children>
-                              <Label text="Гүйлгээний түүх:" style="-fx-font-weight: bold;" />
-                              <TableView fx:id="tblStockHistory" VBox.vgrow="ALWAYS">
-                                 <columns>
-                                    <TableColumn fx:id="colStockId" text="ID" prefWidth="50.0" />
-                                    <TableColumn fx:id="colStockProduct" text="Барааны нэр" prefWidth="220.0" />
-                                    <TableColumn fx:id="colStockQty" text="Тоо хэмжээ" prefWidth="100.0" />
-                                    <TableColumn fx:id="colStockType" text="Төрөл" prefWidth="80.0" />
-                                    <TableColumn fx:id="colStockDate" text="Огноо" prefWidth="180.0" />
-                                 </columns>
-                              </TableView>
+                              <Button text="Нэмэх" onAction="#handleAddSupplier" />
+                              <Button text="Засах" onAction="#handleEditSupplier" />
+                              <Button text="Устгах" onAction="#handleDeleteSupplier" />
                            </children>
-                        </VBox>
+                        </HBox>
+                        <Button text="Талбарыг цэвэрлэх" onAction="#clearSupplierFields" maxWidth="Infinity" />
                      </children>
-                  </HBox>
+                  </VBox>
+                  
+                  <!-- Right Table -->
+                  <TableView fx:id="tblSuppliers" HBox.hgrow="ALWAYS" onMouseClicked="#selectSupplierFromTable">
+                     <columns>
+                        <TableColumn fx:id="colSupId" text="№" prefWidth="50.0" />
+                        <TableColumn fx:id="colSupName" text="Нийлүүлэгчийн нэр" prefWidth="250.0" />
+                        <TableColumn fx:id="colSupPhone" text="Утасны дугаар" prefWidth="180.0" />
+                        <TableColumn fx:id="colSupAddress" text="Хаяг" prefWidth="300.0" />
+                     </columns>
+                  </TableView>
+                  
                </children>
-            </VBox>
-            
-            <!-- 4. SUPPLIERS PANE -->
-            <VBox fx:id="paneSuppliers" spacing="15.0" visible="false">
+            </HBox>
+         </content>
+      </Tab>
+      
+      <!-- Tab 4: Орлого / Зарлага -->
+      <Tab text="Агуулахын орлого / зарлага">
+         <content>
+            <HBox spacing="15.0">
                <padding>
                   <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
                </padding>
                <children>
-                  <Label text="Нийлүүлэгчийн удирдлага" style="-fx-font-size: 18; -fx-font-weight: bold;" />
                   
-                  <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                  <!-- Left Form -->
+                  <VBox spacing="10.0" prefWidth="300.0" style="-fx-border-color: #cccccc; -fx-padding: 15; -fx-background-color: #f9f9f9; -fx-border-width: 0 1 0 0;">
                      <children>
-                        <!-- Table -->
-                        <TableView fx:id="tblSuppliers" HBox.hgrow="ALWAYS" onMouseClicked="#selectSupplierFromTable">
+                        <Label text="Агуулахын гүйлгээ" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                        
+                        <Label text="Бараа сонгох * :" />
+                        <ComboBox fx:id="cmbStockProduct" maxWidth="Infinity" promptText="Бараа сонгоно уу" />
+                        
+                        <Label text="Тоо хэмжээ * :" />
+                        <TextField fx:id="txtStockQty" />
+                        
+                        <HBox spacing="10.0" alignment="CENTER" padding="10 0 0 0">
+                           <children>
+                              <Button text="Орлого авах" onAction="#handleStockIn" />
+                              <Button text="Зарлага гаргах" onAction="#handleStockOut" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Right History Table -->
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="Гүйлгээний түүх:" style="-fx-font-weight: bold;" />
+                        <TableView fx:id="tblStockHistory" VBox.vgrow="ALWAYS">
                            <columns>
-                              <TableColumn fx:id="colSupId" text="ID" prefWidth="50.0" />
-                              <TableColumn fx:id="colSupName" text="Нийлүүлэгчийн нэр" prefWidth="200.0" />
-                              <TableColumn fx:id="colSupPhone" text="Утасны дугаар" prefWidth="150.0" />
-                              <TableColumn fx:id="colSupAddress" text="Хаяг" prefWidth="250.0" />
+                              <TableColumn fx:id="colStockId" text="№" prefWidth="50.0" />
+                              <TableColumn fx:id="colStockProduct" text="Барааны нэр" prefWidth="250.0" />
+                              <TableColumn fx:id="colStockQty" text="Тоо хэмжээ" prefWidth="120.0" />
+                              <TableColumn fx:id="colStockType" text="Төрөл" prefWidth="100.0" />
+                              <TableColumn fx:id="colStockDate" text="Гүйлгээний огноо" prefWidth="200.0" />
                            </columns>
                         </TableView>
-                        
-                        <!-- Form -->
-                        <VBox spacing="10.0" prefWidth="280.0" style="-fx-border-color: #cccccc; -fx-padding: 10; -fx-background-color: #f9f9f9;">
-                           <children>
-                              <Label text="Нийлүүлэгчийн мэдээлэл" style="-fx-font-weight: bold;" />
-                              <Separator />
-                              
-                              <Label text="Нэр *" />
-                              <TextField fx:id="txtSupName" />
-                              
-                              <Label text="Утасны дугаар" />
-                              <TextField fx:id="txtSupPhone" />
-                              
-                              <Label text="Хаяг" />
-                              <TextArea fx:id="txtSupAddress" prefHeight="100.0" wrapText="true" />
-                              
-                              <HBox spacing="10.0" alignment="CENTER">
-                                 <children>
-                                    <Button text="Нэмэх" onAction="#handleAddSupplier" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                                    <Button text="Засах" onAction="#handleEditSupplier" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
-                                 </children>
-                              </HBox>
-                              <Button text="Устгах" onAction="#handleDeleteSupplier" maxWidth="Infinity" style="-fx-background-color: #ffcccc;" />
-                              <Button text="Цэвэрлэх" onAction="#clearSupplierFields" maxWidth="Infinity" />
-                           </children>
-                        </VBox>
                      </children>
-                  </HBox>
+                  </VBox>
+                  
                </children>
-            </VBox>
-            
-            <!-- 5. REPORTS PANE -->
-            <VBox fx:id="paneReports" spacing="15.0" visible="false">
+            </HBox>
+         </content>
+      </Tab>
+      
+      <!-- Tab 5: Тайлан -->
+      <Tab text="Тайлан">
+         <content>
+            <VBox spacing="15.0">
                <padding>
                   <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
                </padding>
                <children>
-                  <Label text="Системийн тайлан" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                  <Label text="Системийн нэгдсэн тайлан" style="-fx-font-size: 18; -fx-font-weight: bold;" />
                   
-                  <HBox spacing="10.0" alignment="CENTER_LEFT">
+                  <!-- Buttons -->
+                  <HBox spacing="10.0">
                      <children>
                         <Button text="Нийт барааны тайлан" onAction="#loadGeneralReport" />
                         <Button text="Хугацаа дуусах гэж буй тайлан" onAction="#loadExpirationReport" />
@@ -278,11 +267,12 @@
                      </children>
                   </HBox>
                   
+                  <!-- Display Area -->
                   <VBox spacing="10.0" VBox.vgrow="ALWAYS" style="-fx-border-color: #cccccc; -fx-padding: 10;">
                      <children>
                         <HBox alignment="CENTER_LEFT">
                            <children>
-                              <Label fx:id="lblReportTitle" text="Тайлангийн нэр" style="-fx-font-weight: bold;" />
+                              <Label fx:id="lblReportTitle" text="Тайлангийн төрөл" style="-fx-font-weight: bold; -fx-font-size: 14;" />
                               <Region HBox.hgrow="ALWAYS" />
                               <Label fx:id="lblReportSummary" text="Нийт дүн: 0" style="-fx-font-weight: bold;" />
                            </children>
@@ -290,10 +280,10 @@
                         <Separator />
                         <TableView fx:id="tblReport" VBox.vgrow="ALWAYS">
                            <columns>
-                              <TableColumn fx:id="colRepId" text="ID" prefWidth="50.0" />
+                              <TableColumn fx:id="colRepId" text="№" prefWidth="50.0" />
                               <TableColumn fx:id="colRepName" text="Барааны нэр" prefWidth="250.0" />
                               <TableColumn fx:id="colRepCategory" text="Ангилал" prefWidth="150.0" />
-                              <TableColumn fx:id="colRepPrice" text="Үнэ" prefWidth="120.0" />
+                              <TableColumn fx:id="colRepPrice" text="Нэгж үнэ" prefWidth="120.0" />
                               <TableColumn fx:id="colRepQty" text="Агуулахын үлдэгдэл" prefWidth="150.0" />
                               <TableColumn fx:id="colRepExp" text="Дуусах огноо" prefWidth="150.0" />
                            </columns>
@@ -302,8 +292,8 @@
                   </VBox>
                </children>
             </VBox>
-            
-         </children>
-      </StackPane>
-   </center>
-</BorderPane>
+         </content>
+      </Tab>
+      
+   </tabs>
+</TabPane>
