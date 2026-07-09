@@ -23,10 +23,18 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * Програмын үндсэн удирдлагын хэсэг (main.fxml)-ийг хариуцах Контроллер класс.
+ * Хянах самбар, барааны бүртгэл, орлого/зарлага, тайлан зэрэг бүх логикийг удирдана.
+ */
 public class MainController {
 
+    // Системд нэвтэрсэн одоогийн хэрэглэгч
     private static User currentUser;
 
+    /**
+     * Нэвтэрсэн хэрэглэгчийг тохируулах функц.
+     */
     public static void setCurrentUser(User user) {
         currentUser = user;
     }
