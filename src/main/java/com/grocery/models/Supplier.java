@@ -5,14 +5,20 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Бараа нийлүүлэгчийн мэдээллийг хадгалах Модель класс.
+ * Өгөгдлийн сангийн 'supplier' хүснэгтийн CRUD үйлдлүүдийг хариуцна.
+ */
 public class Supplier {
     private int id;
     private String name;
     private String phone;
     private String address;
 
+    // Хоосон конструктор
     public Supplier() {}
 
+    // Хэрэглэгдэх конструктор
     public Supplier(int id, String name, String phone, String address) {
         this.id = id;
         this.name = name;
@@ -20,6 +26,7 @@ public class Supplier {
         this.address = address;
     }
 
+    // Getters and Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
@@ -32,12 +39,19 @@ public class Supplier {
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
 
+    /**
+     * JavaFX ComboBox дээр нийлүүлэгчийг харуулахад нэрийг нь шууд харуулах зориулалттай.
+     */
     @Override
     public String toString() {
-        return name; // Useful for ComboBox selection in JavaFX
+        return name;
     }
 
-    // DB Operations
+    // --- ӨГӨГДЛИЙН САНГИЙН ҮЙЛДЛҮҮД (CRUD Operations) ---
+
+    /**
+     * Өгөгдлийн сангаас бүх нийлүүлэгчдийг уншиж жагсаалт (List) байдлаар буцаана.
+     */
     public static List<Supplier> getAll() throws SQLException {
         List<Supplier> list = new ArrayList<>();
         String sql = "SELECT * FROM supplier ORDER BY name";
@@ -56,6 +70,9 @@ public class Supplier {
         return list;
     }
 
+    /**
+     * Шинэ нийлүүлэгч өгөгдлийн санд нэмэх функц.
+     */
     public static boolean insert(String name, String phone, String address) throws SQLException {
         String sql = "INSERT INTO supplier (name, phone, address) VALUES (?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
@@ -63,10 +80,13 @@ public class Supplier {
             pstmt.setString(1, name);
             pstmt.setString(2, phone);
             pstmt.setString(3, address);
-            return pstmt.executeUpdate() > 0;
+            return pstmt.executeUpdate() > 0; // Шинэ мөр нэмэгдсэн эсэхийг шалгана
         }
     }
 
+    /**
+     * Сонгосон нийлүүлэгчийн мэдээллийг шинэчлэн засах функц.
+     */
     public static boolean update(int id, String name, String phone, String address) throws SQLException {
         String sql = "UPDATE supplier SET name = ?, phone = ?, address = ? WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -79,6 +99,9 @@ public class Supplier {
         }
     }
 
+    /**
+     * Сонгосон нийлүүлэгчийг ID-аар нь устгах функц.
+     */
     public static boolean delete(int id) throws SQLException {
         String sql = "DELETE FROM supplier WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
