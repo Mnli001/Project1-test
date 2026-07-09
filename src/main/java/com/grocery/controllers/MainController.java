@@ -23,25 +23,20 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-/**
- * Програмын үндсэн удирдлагын хэсэг (main.fxml)-ийг хариуцах Контроллер класс.
- * Хянах самбар, барааны бүртгэл, орлого/зарлага, тайлан зэрэг бүх логикийг удирдана.
- */
+
 public class MainController {
 
-    // Системд нэвтэрсэн одоогийн хэрэглэгч
+    
     private static User currentUser;
 
-    /**
-     * Нэвтэрсэн хэрэглэгчийг тохируулах функц.
-     */
+    
     public static void setCurrentUser(User user) {
         currentUser = user;
     }
 
     @FXML private Label lblUserRole;
 
-    // --- 1. Dashboard Controls ---
+    
     @FXML private Label lblTotalProducts;
     @FXML private Label lblExpiredAlerts;
     @FXML private Label lblLowStockAlerts;
@@ -52,7 +47,7 @@ public class MainController {
     @FXML private TableColumn<Product, Integer> colExpQty;
     @FXML private TableColumn<Product, LocalDate> colExpDate;
 
-    // --- 2. Products Controls ---
+    
     @FXML private TextField txtSearchProduct;
     @FXML private ComboBox<String> cmbFilterCategory;
     @FXML private TableView<Product> tblProducts;
@@ -64,7 +59,7 @@ public class MainController {
     @FXML private TableColumn<Product, LocalDate> colProdExp;
     @FXML private TableColumn<Product, String> colProdSupplier;
 
-    // Product Form
+    
     @FXML private TextField txtProdName;
     @FXML private ComboBox<String> cmbProdCategory;
     @FXML private TextField txtProdPrice;
@@ -72,7 +67,7 @@ public class MainController {
     @FXML private DatePicker dpProdExp;
     @FXML private ComboBox<Supplier> cmbProdSupplier;
 
-    // --- 3. Stock Controls ---
+    
     @FXML private ComboBox<Product> cmbStockProduct;
     @FXML private TextField txtStockQty;
     @FXML private TableView<StockRecord> tblStockHistory;
@@ -82,19 +77,19 @@ public class MainController {
     @FXML private TableColumn<StockRecord, String> colStockType;
     @FXML private TableColumn<StockRecord, LocalDateTime> colStockDate;
 
-    // --- 4. Suppliers Controls ---
+    
     @FXML private TableView<Supplier> tblSuppliers;
     @FXML private TableColumn<Supplier, Integer> colSupId;
     @FXML private TableColumn<Supplier, String> colSupName;
     @FXML private TableColumn<Supplier, String> colSupPhone;
     @FXML private TableColumn<Supplier, String> colSupAddress;
 
-    // Supplier Form
+    
     @FXML private TextField txtSupName;
     @FXML private TextField txtSupPhone;
     @FXML private TextArea txtSupAddress;
 
-    // --- 5. Reports Controls ---
+    
     @FXML private Label lblReportTitle;
     @FXML private Label lblReportSummary;
     @FXML private TableView<Product> tblReport;
@@ -105,34 +100,34 @@ public class MainController {
     @FXML private TableColumn<Product, Integer> colRepQty;
     @FXML private TableColumn<Product, LocalDate> colRepExp;
 
-    // Data lists
+    
     private ObservableList<Product> productList = FXCollections.observableArrayList();
     private ObservableList<Supplier> supplierList = FXCollections.observableArrayList();
     private ObservableList<StockRecord> stockList = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
-        // Set user role label
+        
         if (currentUser != null && lblUserRole != null) {
             lblUserRole.setText(currentUser.getUsername().toUpperCase() + " (" + 
                                (currentUser.getRole().equals("ADMIN") ? "Админ" : "Ажилтан") + ")");
         }
 
-        // Setup all tables columns
+        
         setupTableColumns();
 
-        // Load all data
+        
         refreshAllData();
     }
 
     private void setupTableColumns() {
-        // Dashboard warnings
+        
         colExpName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colExpCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
         colExpQty.setCellValueFactory(new PropertyValueFactory<>("quantity"));
         colExpDate.setCellValueFactory(new PropertyValueFactory<>("expirationDate"));
 
-        // Product list table
+        
         colProdId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colProdName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colProdCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
@@ -141,20 +136,20 @@ public class MainController {
         colProdExp.setCellValueFactory(new PropertyValueFactory<>("expirationDate"));
         colProdSupplier.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
 
-        // Stock transaction history table
+        
         colStockId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colStockProduct.setCellValueFactory(new PropertyValueFactory<>("productName"));
         colStockQty.setCellValueFactory(new PropertyValueFactory<>("quantity"));
         colStockType.setCellValueFactory(new PropertyValueFactory<>("type"));
         colStockDate.setCellValueFactory(new PropertyValueFactory<>("date"));
 
-        // Supplier table
+        
         colSupId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colSupName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colSupPhone.setCellValueFactory(new PropertyValueFactory<>("phone"));
         colSupAddress.setCellValueFactory(new PropertyValueFactory<>("address"));
 
-        // Reports table (shares Product model)
+        
         colRepId.setCellValueFactory(new PropertyValueFactory<>("id"));
         colRepName.setCellValueFactory(new PropertyValueFactory<>("name"));
         colRepCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
@@ -165,24 +160,24 @@ public class MainController {
 
     private void refreshAllData() {
         try {
-            // Load Suppliers
+            
             List<Supplier> dbSuppliers = Supplier.getAll();
             supplierList.setAll(dbSuppliers);
             tblSuppliers.setItems(supplierList);
             cmbProdSupplier.setItems(supplierList);
 
-            // Load Products
+            
             List<Product> dbProducts = Product.getAll();
             productList.setAll(dbProducts);
             tblProducts.setItems(productList);
             cmbStockProduct.setItems(productList);
 
-            // Load Stock history
+            
             List<StockRecord> dbStock = StockRecord.getAll();
             stockList.setAll(dbStock);
             tblStockHistory.setItems(stockList);
 
-            // Update ComboBox lists for categories
+            
             List<String> categories = dbProducts.stream()
                 .map(Product::getCategory)
                 .filter(c -> c != null && !c.trim().isEmpty())
@@ -191,7 +186,7 @@ public class MainController {
             cmbFilterCategory.setItems(FXCollections.observableArrayList(categories));
             cmbProdCategory.setItems(FXCollections.observableArrayList(categories));
 
-            // Update Dashboard metrics
+            
             updateDashboardMetrics();
 
         } catch (SQLException e) {
@@ -203,11 +198,11 @@ public class MainController {
         lblTotalProducts.setText(String.valueOf(productList.size()));
         lblTotalSuppliers.setText(String.valueOf(supplierList.size()));
 
-        // Low stock count (qty < 10)
+        
         long lowStockCount = productList.stream().filter(p -> p.getQuantity() < 10).count();
         lblLowStockAlerts.setText(String.valueOf(lowStockCount));
 
-        // Expiration soon count (expiry date <= 7 days from now, or already expired)
+        
         LocalDate today = LocalDate.now();
         List<Product> expiringSoonList = productList.stream()
             .filter(p -> p.getExpirationDate() != null && 
@@ -215,12 +210,12 @@ public class MainController {
             .collect(Collectors.toList());
         lblExpiredAlerts.setText(String.valueOf(expiringSoonList.size()));
 
-        // Bind expiring table
+        
         tblExpiringSoon.setItems(FXCollections.observableArrayList(expiringSoonList));
     }
 
-    // --- Navigation Handlers ---
-    // (Удирдах самбар TabPane ашигладаг тул дотоод шилжилтийг автоматаар удирдана)
+    
+    
 
     @FXML
     void handleLogout(ActionEvent event) {
@@ -239,7 +234,7 @@ public class MainController {
         }
     }
 
-    // --- 2. Products CRUD Business Logic ---
+    
     @FXML
     void handleAddProduct(ActionEvent event) {
         if (!validateProductInput()) return;
@@ -295,7 +290,7 @@ public class MainController {
 
     @FXML
     void handleDeleteProduct(ActionEvent event) {
-        // Restriction for EMPLOYEE role
+        
         if (currentUser != null && currentUser.getRole().equals("EMPLOYEE")) {
             showWarningAlert("Хандах эрхгүй", "Та бараа устгах эрхгүй байна. Зөвхөн админ устгах боломжтой.");
             return;
@@ -336,7 +331,7 @@ public class MainController {
             txtProdQty.setText(String.valueOf(selected.getQuantity()));
             dpProdExp.setValue(selected.getExpirationDate());
             
-            // Match supplier
+            
             if (selected.getSupplierId() != null) {
                 for (Supplier s : supplierList) {
                     if (s.getId() == selected.getSupplierId()) {
@@ -411,7 +406,7 @@ public class MainController {
         tblProducts.setItems(productList);
     }
 
-    // --- 3. Warehouse Management (Stock In / Stock Out) ---
+    
     @FXML
     void handleStockIn(ActionEvent event) {
         Product selected = cmbStockProduct.getValue();
@@ -468,7 +463,7 @@ public class MainController {
         }
     }
 
-    // --- 4. Supplier Management ---
+    
     @FXML
     void handleAddSupplier(ActionEvent event) {
         String name = txtSupName.getText().trim();
@@ -569,7 +564,7 @@ public class MainController {
         tblSuppliers.getSelectionModel().clearSelection();
     }
 
-    // --- 5. Reports Business Logic ---
+    
     @FXML
     void loadGeneralReport(ActionEvent event) {
         lblReportTitle.setText("Нийт барааны тайлан (Агуулахын үнэлгээ)");
@@ -599,7 +594,7 @@ public class MainController {
         lblReportSummary.setText("Үлдэгдэл бага барааны тоо: " + filtered.size());
     }
 
-    // --- Alert Dialog Helpers ---
+    
     private void showInfoAlert(String title, String content) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);
@@ -624,3 +619,4 @@ public class MainController {
         alert.showAndWait();
     }
 }
+

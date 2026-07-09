@@ -6,19 +6,14 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Агуулахын орлого, зарлагын гүйлгээний түүхийг хадгалах Модель класс.
- * Орлого, зарлага хийх үед бүтээгдэхүүний тоог шинэчлэх үйлдлийг Transaction ашиглан хийнэ.
- */
 public class StockRecord {
     private int id;
     private int productId;
-    private String productName; // Холбогдох барааны нэр (хүснэгтэд харуулах зориулалттай)
+    private String productName;
     private int quantity;
     private LocalDateTime date;
-    private String type; // Гүйлгээний төрөл: "IN" (Орлого) эсвэл "OUT" (Зарлага)
+    private String type;
 
-    // Конструкторууд
     public StockRecord() {}
 
     public StockRecord(int id, int productId, String productName, int quantity, LocalDateTime date, String type) {
@@ -30,7 +25,6 @@ public class StockRecord {
         this.type = type;
     }
 
-    // Getters and Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
 
@@ -49,9 +43,6 @@ public class StockRecord {
     public String getType() { return type; }
     public void setType(String type) { this.type = type; }
 
-    /**
-     * Орлого болон Зарлагын түүхийг нэгтгэн (UNION) сүүлийн гүйлгээгээр нь эрэмбэлж унших функц.
-     */
     public static List<StockRecord> getAll() throws SQLException {
         List<StockRecord> list = new ArrayList<>();
         String sql = "(SELECT si.id, si.product_id, p.name AS product_name, si.quantity, si.date, 'IN' AS type " +
@@ -78,37 +69,31 @@ public class StockRecord {
         return list;
     }
 
-    /**
-     * Агуулахад орлого авах үйлдэл. 
-     * Ирэх барааны тоог нэмж, орлогын бүртгэлийг хамтад нь нэг Transaction-оор хийнэ.
-     */
     public static boolean recordStockIn(int productId, int qty) throws SQLException {
         Connection conn = null;
         PreparedStatement pstmtInsert = null;
         PreparedStatement pstmtUpdate = null;
         try {
             conn = DBConnection.getConnection();
-            conn.setAutoCommit(false); // Автоматаар хадгалахыг зогсоож, Transaction эхлүүлнэ
+            conn.setAutoCommit(false);
 
-            // 1. Орлогын түүхэнд шинэ мөр нэмнэ
             String sqlInsert = "INSERT INTO stock_in (product_id, quantity) VALUES (?, ?)";
             pstmtInsert = conn.prepareStatement(sqlInsert);
             pstmtInsert.setInt(1, productId);
             pstmtInsert.setInt(2, qty);
             pstmtInsert.executeUpdate();
 
-            // 2. Барааны үлдэгдэл дээр орлогын хэмжээг нэмнэ (Агуулах нэмэгдэнэ)
             String sqlUpdate = "UPDATE product SET quantity = quantity + ? WHERE id = ?";
             pstmtUpdate = conn.prepareStatement(sqlUpdate);
             pstmtUpdate.setInt(1, qty);
             pstmtUpdate.setInt(2, productId);
             pstmtUpdate.executeUpdate();
 
-            conn.commit(); // Аль аль нь амжилттай болвол санд бүрэн хадгална
+            conn.commit();
             return true;
         } catch (SQLException e) {
             if (conn != null) {
-                conn.rollback(); // Алдаа гарвал өөрчлөлтийг буцаана (Rollback)
+                conn.rollback();
             }
             throw e;
         } finally {
@@ -118,10 +103,6 @@ public class StockRecord {
         }
     }
 
-    /**
-     * Агуулахаас зарлага (борлуулалт) гаргах үйлдэл.
-     * Агуулахын үлдэгдэл хүрэлцэж буйг шалгаж, хасаад түүхэнд бүртгэнэ. (Transaction ашиглана)
-     */
     public static boolean recordStockOut(int productId, int qty) throws SQLException {
         Connection conn = null;
         PreparedStatement pstmtCheck = null;
@@ -129,9 +110,8 @@ public class StockRecord {
         PreparedStatement pstmtUpdate = null;
         try {
             conn = DBConnection.getConnection();
-            conn.setAutoCommit(false); // Transaction эхлүүлнэ
+            conn.setAutoCommit(false);
 
-            // 0. Барааны үлдэгдлийг эхэлж шалгана
             String sqlCheck = "SELECT quantity FROM product WHERE id = ?";
             pstmtCheck = conn.prepareStatement(sqlCheck);
             pstmtCheck.setInt(1, productId);
@@ -139,7 +119,6 @@ public class StockRecord {
                 if (rs.next()) {
                     int currentQty = rs.getInt("quantity");
                     if (currentQty < qty) {
-                        // Агуулахад бараа хүрэхгүй бол алдаа шиднэ
                         throw new SQLException("Борлуулах тоо хэмжээ агуулахын үлдэгдлээс их байна!");
                     }
                 } else {
@@ -147,25 +126,23 @@ public class StockRecord {
                 }
             }
 
-            // 1. Зарлагын түүхэнд бичилт хийнэ
             String sqlInsert = "INSERT INTO stock_out (product_id, quantity) VALUES (?, ?)";
             pstmtInsert = conn.prepareStatement(sqlInsert);
             pstmtInsert.setInt(1, productId);
             pstmtInsert.setInt(2, qty);
             pstmtInsert.executeUpdate();
 
-            // 2. Барааны үлдэгдэл тооноос хасна
             String sqlUpdate = "UPDATE product SET quantity = quantity - ? WHERE id = ?";
             pstmtUpdate = conn.prepareStatement(sqlUpdate);
             pstmtUpdate.setInt(1, qty);
             pstmtUpdate.setInt(2, productId);
             pstmtUpdate.executeUpdate();
 
-            conn.commit(); // Бүх үйлдэл зөв бол санд хадгална
+            conn.commit();
             return true;
         } catch (SQLException e) {
             if (conn != null) {
-                conn.rollback(); // Алдаа гарвал хийсэн үйлдлүүдийг цуцална
+                conn.rollback();
             }
             throw e;
         } finally {
